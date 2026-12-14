@@ -4,7 +4,10 @@ Write-Output "~~~ Waiting for side-a to publish its IP"
 $deadline = (Get-Date).AddSeconds(240)
 $ip = ""
 while ((Get-Date) -lt $deadline) {
-    $ip = (buildkite-agent meta-data get "probe-a-ip" --default "").Trim()
+    $raw = buildkite-agent meta-data get "probe-a-ip" --default "" 2>$null
+    if ($raw) {
+        $ip = $raw.Trim()
+    }
     if ($ip) {
         break
     }
