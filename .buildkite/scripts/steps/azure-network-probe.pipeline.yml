@@ -1,0 +1,23 @@
+# Throwaway pipeline to answer one question before building AD/gMSA test
+# infra (elastic-agent#18380) on top of it: can two separately-provisioned
+# `provider: azure` dynamic agents reach each other over the network?
+# gobld places them in a shared VNet but doesn't manage NSGs itself, so this
+# isn't guaranteed - not meant to be merged, just run manually via bk.
+steps:
+  - label: "azure probe: side-a (listener)"
+    key: "probe-a"
+    command: ".buildkite/scripts/steps/azure-network-probe-a.ps1"
+    agents:
+      provider: "azure"
+      image: "platform-ingest-elastic-agent-windows-10-pro"
+      vmSize: "Standard_D2s_v5"
+      diskSizeGb: "64"
+
+  - label: "azure probe: side-b (connector)"
+    key: "probe-b"
+    command: ".buildkite/scripts/steps/azure-network-probe-b.ps1"
+    agents:
+      provider: "azure"
+      image: "platform-ingest-elastic-agent-windows-10-pro"
+      vmSize: "Standard_D2s_v5"
+      diskSizeGb: "64"
