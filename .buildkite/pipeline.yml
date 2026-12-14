@@ -511,6 +511,12 @@ steps:
         - deploy/kubernetes/*
         - version/docs/version.asciidoc
 
+  # Throwaway: answers whether two provider:azure agents can reach each
+  # other, before building AD/gMSA test infra (#18380). Remove once answered.
+  - label: "Trigger azure network probe"
+    branches: "azure-agent-network-probe"
+    command: "buildkite-agent pipeline upload .buildkite/scripts/steps/azure-network-probe.pipeline.yml"
+
   # Trigger for pull requests
   - label: "Trigger Extended tests for Pull request"
     if: |
