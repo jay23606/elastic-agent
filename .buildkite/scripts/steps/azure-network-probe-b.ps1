@@ -3,17 +3,24 @@ $ErrorActionPreference = "Stop"
 Write-Output "~~~ Waiting for side-a to publish its IP"
 $deadline = (Get-Date).AddSeconds(540)
 $ip = ""
+$attempt = 0
 while ((Get-Date) -lt $deadline) {
+    $attempt++
+    $raw = $null
     try {
-        $raw = buildkite-agent meta-data get "probe-a-ip" --default "" 2>$null
+        $raw = & buildkite-agent meta-data get "probe-a-ip" 2>&1
     } catch {
-        $raw = ""
+        $raw = $_.Exception.Message
     }
-    if ($raw) {
-        $ip = $raw.Trim()
+    $exit = $LASTEXITCODE
+    if ($attempt % 4 -eq 1) {
+        Write-Output "attempt $attempt : exit=$exit raw=[$raw]"
     }
-    if ($ip) {
-        break
+    if ($exit -eq 0 -and $raw) {
+        $ip = ($raw | Out-String).Trim()
+        if ($ip) {
+            break
+        }
     }
     Start-Sleep -Seconds 5
 }
