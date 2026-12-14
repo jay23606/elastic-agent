@@ -10,10 +10,10 @@ $ip = (Get-NetIPAddress -AddressFamily IPv4 |
 Write-Output "side-a private IP: $ip"
 buildkite-agent meta-data set "probe-a-ip" "$ip"
 
-Write-Output "~~~ Listening on 9999, waiting up to 180s for side-b"
+Write-Output "~~~ Listening on 9999, waiting up to 600s for side-b"
 $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, 9999)
 $listener.Start()
-$deadline = (Get-Date).AddSeconds(180)
+$deadline = (Get-Date).AddSeconds(600)
 $accepted = $false
 while ((Get-Date) -lt $deadline) {
     if ($listener.Pending()) {

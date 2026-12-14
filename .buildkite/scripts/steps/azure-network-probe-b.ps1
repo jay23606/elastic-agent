@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 Write-Output "~~~ Waiting for side-a to publish its IP"
-$deadline = (Get-Date).AddSeconds(240)
+$deadline = (Get-Date).AddSeconds(540)
 $ip = ""
 while ((Get-Date) -lt $deadline) {
     try {
